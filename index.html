@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="Cled Calendário, cronograma oficial do projeto Cledbay para o Desafio Liga Jovem" />
+<meta name="theme-color" content="#3F1FE8" />
+<title>Cled Calendário, Cledbay</title>
+<link rel="icon" type="image/png" href="assets/cledbay-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="light">
+
+<!-- ==================== HEADER ==================== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a href="#top" class="brand" aria-label="Cledbay, ir para o topo">
+      <span class="brand-logo-wrap">
+        <img src="assets/cledbay-logo.png" alt="Logo Cledbay" class="brand-logo" />
+      </span>
+      <span class="brand-text" id="brandWord" aria-label="Cled Calendário">
+        <!-- Letras animadas inseridas via JS -->
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="#calendario">Calendário</a>
+      <a href="#etapas">Etapas</a>
+      <a href="#evento">Evento</a>
+      <a href="#entregas">Entregas</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema claro e escuro" title="Alternar tema">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#calendario">Calendário</a>
+    <a href="#etapas">Etapas</a>
+    <a href="#evento">Evento</a>
+    <a href="#entregas">Entregas</a>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-banner"></div>
+  </div>
+  </div>
+  <div class="container hero-inner">
+    <h1 class="hero-title reveal">
+      <span class="hero-quote grad">"Clelendário"</span><br/>
+      <span class="hero-subtitle">cronograma para realizar as atividades do DLJ</span>
+    </h1>
+    <p class="hero-sub reveal">
+      Plano completo de organização do projeto, com pesquisa, gravação, edição e o evento principal nos dias 27, 28 e 29, na opção presencial, ou 29, 30 e 31, na opção online.
+    </p>
+    <div class="hero-cta reveal">
+      <a href="#calendario" class="btn btn-primary">Ver calendário</a>
+      <a href="#evento" class="btn btn-ghost">Sobre o evento</a>
+    </div>
+
+    <div class="countdown reveal" id="countdown" aria-live="polite">
+      <div class="cd-item"><span id="cdDays">--</span><small>dias</small></div>
+      <div class="cd-item"><span id="cdHours">--</span><small>horas</small></div>
+      <div class="cd-item"><span id="cdMin">--</span><small>min</small></div>
+      <div class="cd-item"><span id="cdSec">--</span><small>seg</small></div>
+      <p class="cd-label">Para o início do evento Cledbay</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CALENDÁRIO ==================== -->
+<section class="section" id="calendario">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Visão geral</span>
+      <h2>Calendário interativo</h2>
+      <p>Maio e junho de 2026, com todas as datas críticas. Clique em uma data para ver os detalhes, e use o modo edição para ajustar marcos.</p>
+    </div>
+
+    <div class="cal-toolbar reveal">
+      <div class="cal-nav">
+        <button class="icon-btn" id="prevMonth" aria-label="Mês anterior">‹</button>
+        <h3 id="monthLabel">Maio 2026</h3>
+        <button class="icon-btn" id="nextMonth" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="cal-actions">
+        <button class="btn btn-ghost small" id="todayBtn">Hoje</button>
+        <button class="btn btn-primary small" id="editToggle">Editar</button>
+        <button class="btn btn-ghost small" id="saveCloud" title="Salvar na nuvem">Salvar</button>
+      </div>
+    </div>
+
+    <div class="cal-wrap reveal">
+      <div class="cal-grid-head">
+        <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+
+    <div class="legend reveal" aria-label="Legenda das categorias">
+      <span class="lg-item"><i class="dot org"></i>Organização</span>
+      <span class="lg-item"><i class="dot res"></i>Pesquisa</span>
+      <span class="lg-item"><i class="dot doc"></i>Documento</span>
+      <span class="lg-item"><i class="dot vid"></i>Vídeo</span>
+      <span class="lg-item"><i class="dot evt"></i>Evento</span>
+      <span class="lg-item"><i class="dot ins"></i>Inscrição</span>
+    </div>
+  </div>
+</section>
+
+<!-- Modal de detalhes/edição -->
+<div class="modal" id="dayModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <header>
+      <h3 id="modalDate">Dia</h3>
+      <button class="icon-btn" id="closeModal" aria-label="Fechar">×</button>
+    </header>
+    <div class="modal-body">
+      <label>Título
+        <input type="text" id="evTitle" placeholder="Título do marco" />
+      </label>
+      <label>Descrição
+        <textarea id="evDesc" rows="3" placeholder="Descrição da etapa"></textarea>
+      </label>
+      <label>Categoria
+        <select id="evCat">
+          <option value="org">Organização</option>
+          <option value="res">Pesquisa</option>
+          <option value="doc">Documento</option>
+          <option value="vid">Vídeo</option>
+          <option value="evt">Evento</option>
+          <option value="ins">Inscrição</option>
+        </select>
+      </label>
+    </div>
+    <footer>
+      <button class="btn btn-ghost" id="delEvent">Remover</button>
+      <button class="btn btn-primary" id="saveEvent">Salvar</button>
+    </footer>
+  </div>
+</div>
+
+<!-- ==================== ETAPAS ==================== -->
+<section class="section bg-soft" id="etapas">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Linha do tempo</span>
+      <h2>Etapas do projeto</h2>
+      <p>Etapas paralelas, alinhadas às datas oficiais do Desafio Liga Jovem.</p>
+    </div>
+
+    <div class="timeline">
+      <article class="tl-item reveal">
+        <div class="tl-dot org"></div>
+        <div class="tl-card">
+          <span class="tag">9 a 26 de maio</span>
+          <h3>Etapa 1, organização</h3>
+          <p>Estruturação do projeto, definição de papéis, planejamento das ações e abertura das inscrições para o evento Cledbay.</p>
+        </div>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot ins"></div>
+        <div class="tl-card">
+          <span class="tag">até 28 de maio</span>
+          <h3>Etapa 2, inscrições</h3>
+          <p>Período final para inscrição no evento, dia 28 é o último dia disponível.</p>
+        </div>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot evt"></div>
+        <div class="tl-card">
+          <span class="tag">27, 28 e 29 ou 29, 30 e 31</span>
+          <h3>Etapa 3, evento Cledbay</h3>
+          <p>Três dias de evento, na opção presencial nos dias 27, 28 e 29, ou na opção online nos dias 29, 30 e 31. A modalidade ainda será definida.</p>
+        </div>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot res"></div>
+        <div class="tl-card">
+          <span class="tag">até 1º de junho</span>
+          <h3>Etapa 4, pesquisa concluída</h3>
+          <p>Os dados da pesquisa para refinamento do roteiro precisam estar prontos no dia 1º de junho, abrindo a primeira semana de junho para análise.</p>
+        </div>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot vid"></div>
+        <div class="tl-card">
+          <span class="tag">1 a 7 de junho</span>
+          <h3>Etapa 5, refinamento do roteiro</h3>
+          <p>Análise e modificações no roteiro do vídeo aplicando os dados da pesquisa, em paralelo com a redação do projeto escrito.</p>
+        </div>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot doc"></div>
+        <div class="tl-card">
+          <span class="tag">10 de junho</span>
+          <h3>Etapa 6, projeto escrito</h3>
+          <p>Entrega do projeto escrito incorporando os dados coletados na pesquisa, marco oficial do desafio.</p>
+        </div>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot vid"></div>
+        <div class="tl-card">
+          <span class="tag">8 a 10 de junho</span>
+          <h3>Etapa 7, gravação</h3>
+          <p>Captação de todo o material audiovisual seguindo o roteiro refinado.</p>
+        </div>
+      </article>
+
+      <article class="tl-item reveal">
+        <div class="tl-dot vid"></div>
+        <div class="tl-card">
+          <span class="tag">11 a 15 de junho</span>
+          <h3>Etapa 8, edição</h3>
+          <p>Pós-produção, montagem, finalização e exportação do vídeo, com entrega dentro do prazo do desafio que vence dia 16.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EVENTO ==================== -->
+<section class="section" id="evento">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Evento Cledbay</span>
+      <h2>Três dias, duas modalidades</h2>
+      <p>Escolha entre vivenciar o evento de forma presencial ou online. A definição final da modalidade será comunicada em breve.</p>
+    </div>
+
+    <div class="event-grid">
+      <article class="event-card reveal">
+        <header>
+          <span class="ev-icon">🏛️</span>
+          <h3>Modalidade presencial</h3>
+        </header>
+        <p class="ev-dates">27, 28 e 29 do mês do evento</p>
+        <ul>
+          <li>Dia 1, abertura, palestras e dinâmicas iniciais</li>
+          <li>Dia 2, oficinas práticas e networking</li>
+          <li>Dia 3, encerramento, pitches e premiação</li>
+        </ul>
+      </article>
+
+      <article class="event-card reveal">
+        <header>
+          <span class="ev-icon">💻</span>
+          <h3>Modalidade online</h3>
+        </header>
+        <p class="ev-dates">29, 30 e 31 do mês do evento</p>
+        <ul>
+          <li>Dia 1, transmissão de abertura e mesa redonda</li>
+          <li>Dia 2, workshops ao vivo e mentorias</li>
+          <li>Dia 3, encerramento virtual e entrega de certificados</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ENTREGAS ==================== -->
+<section class="section bg-soft" id="entregas">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="kicker">Marcos do desafio</span>
+      <h2>Datas de entrega</h2>
+      <p>Marcos chave do Desafio Liga Jovem, alinhados ao plano interno da Cledbay.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card reveal">
+        <span class="big-date">10<small>jun</small></span>
+        <h4>Projeto escrito</h4>
+        <p>Documento contendo dados da pesquisa e fundamentação do projeto.</p>
+      </div>
+      <div class="card reveal">
+        <span class="big-date">16<small>jun</small></span>
+        <h4>Vídeo final</h4>
+        <p>Entrega do roteiro executado, com captação e edição finalizadas.</p>
+      </div>
+      <div class="card reveal">
+        <span class="big-date">28<small>mai</small></span>
+        <h4>Inscrições</h4>
+        <p>Último dia para garantir vaga no evento Cledbay.</p>
+      </div>
+      <div class="card reveal">
+        <span class="big-date">1<small>jun</small></span>
+        <h4>Pesquisa pronta</h4>
+        <p>Dados consolidados em mãos para refinamento do roteiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="foot-brand">
+      <img src="assets/cledbay-logo.png" alt="Logo Cledbay" />
+      <p>Cledbay, marketplace universitário, projeto desenvolvido para o Desafio Liga Jovem.</p>
+    </div>
+    <div class="foot-meta">
+      <p id="dbStatus" class="db-status">Sincronização, verificando...</p>
+      <p>© 2026 Cledbay. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
